@@ -53,8 +53,11 @@ BarWidget {
   readonly property string glyph: panelLoader.item ? panelLoader.item.equalizerGlyph : "󰺣"
 
   visible: true
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // Vertical bars (left/right) fix the cross axis to the bar width; horizontal
+  // bars fix the height. BarIconButton already swaps its fixed axis on
+  // root.vertical, so the slot only has to pin the cross axis to barSize.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
