@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Pill on/off switch with an ON/OFF label and a sliding knob, used for the
 // equalizer's master power.
@@ -14,9 +15,9 @@ Item {
   property bool checked: false
   property bool busy: false
 
-  property color foreground: Color.foreground
-  property color accent: Color.accent
-  property color background: Color.background
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color background: Commons.Color.background
 
   // Track geometry. The knob is a circle inside the track, so the track height
   // is the knob plus padding, and the pill radius is half the height.

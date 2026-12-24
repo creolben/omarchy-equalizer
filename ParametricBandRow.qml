@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -38,9 +39,9 @@ Item {
   property QtObject bar: null
   // Wheel scroll passthrough for this row's gain slider, injected by the panel.
   property var scrollBy: null
-  property color foreground: bar ? bar.foreground : Color.foreground
-  property color accent: Color.accent
-  property color background: bar ? bar.background : Color.background
+  property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color background: bar ? bar.background : Commons.Color.background
   // Secondary text, at the dimmest shade that still reads (Model.dimColor).
   property color dimText: Qt.darker(foreground, 1.5)
   property bool removable: false
@@ -335,7 +336,7 @@ Item {
     iconText: "󰅙"
     bordered: true
     horizontalPadding: Style.space(6)
-    foreground: hot ? Color.urgent : root.foreground
+    foreground: hot ? Commons.Color.urgent : root.foreground
     anchors.right: parent.right
     anchors.rightMargin: Style.space(8)
     anchors.verticalCenter: topLine.verticalCenter

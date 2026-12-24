@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -227,7 +228,7 @@ Panel {
   // The base Panel supplies barForeground (with a sane fallback for the moment
   // before the bar widget injects itself); the font family needs the same care.
   readonly property string barFontFamily: bar ? bar.fontFamily : Style.font.family
-  readonly property color cardBackground: bar ? bar.background : Color.background
+  readonly property color cardBackground: bar ? bar.background : Commons.Color.background
   // Secondary text: the dimmest blend of the foreground toward the background
   // that still holds a 4.5:1 contrast (Model.dimColor), one shade for every
   // caption, meta line and readout, in a light theme as in a dark one.
@@ -1330,7 +1331,7 @@ Panel {
                   checked: root.enabled
                   busy: root.busy
                   foreground: root.barForeground
-                  accent: Color.accent
+                  accent: Commons.Color.accent
                   background: root.cardBackground
                   anchors.right: parent.right
                   anchors.verticalCenter: parent.verticalCenter
@@ -1392,7 +1393,7 @@ Panel {
                       text: root.clipHeld ? "CLIP" : peakMonitor.peak > 0.001
                         ? (Math.round(20 * Math.log(Math.max(peakMonitor.peak, 0.0001)) / Math.LN10) + " dB")
                         : "—"
-                      color: root.clipHeld ? Color.urgent : root.dimText
+                      color: root.clipHeld ? Commons.Color.urgent : root.dimText
                       font.family: root.barFontFamily
                       font.pixelSize: Style.font.caption
                       font.bold: true
@@ -1510,7 +1511,7 @@ Panel {
                       text: armed ? "Delete?" : ""
                       iconText: "󰆴"
                       bordered: true
-                      foreground: deletable && (armed || hot) ? Color.urgent : root.barForeground
+                      foreground: deletable && (armed || hot) ? Commons.Color.urgent : root.barForeground
                       height: presetDropdown.height
                       opacity: deletable ? 1.0 : 0.35
                       enabled: deletable && !root.busy
@@ -1597,7 +1598,7 @@ Panel {
             options: root.tabOptions()
             value: root.activeTab
             foreground: root.barForeground
-            accent: Color.accent
+            accent: Commons.Color.accent
             background: root.cardBackground
             onChanged: function(v) { root.activeTab = v }
           }
@@ -1659,7 +1660,7 @@ Panel {
                     text: "A/B"
                     bordered: true
                     selected: root.comparing
-                    foreground: root.comparing ? Color.accent : root.barForeground
+                    foreground: root.comparing ? Commons.Color.accent : root.barForeground
                     enabled: root.enabled && !root.busy
                     height: modeGroup.height
                     anchors.left: parent.left
@@ -1681,7 +1682,7 @@ Panel {
                     ]
                     value: root.mode
                     foreground: root.barForeground
-                    accent: Color.accent
+                    accent: Commons.Color.accent
                     background: root.cardBackground
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
@@ -1705,7 +1706,7 @@ Panel {
                   textFormat: Text.PlainText
                   text: root.peakSummary
                   // Red once a manual preamp has the limiter really working.
-                  color: root.limiterAlarm ? Color.urgent : root.dimText
+                  color: root.limiterAlarm ? Commons.Color.urgent : root.dimText
                   font.family: root.barFontFamily
                   font.pixelSize: Style.font.caption
                   font.bold: true
@@ -1723,7 +1724,7 @@ Panel {
                   sampleRate: root.sampleRate
                   spectrum: root.spectrum
                   foreground: root.barForeground
-                  accent: Color.accent
+                  accent: Commons.Color.accent
                   dimText: root.dimText
                   handleBorder: root.cardBackground
                   background: root.cardBackground
@@ -1886,7 +1887,7 @@ Panel {
                     value: root.headroom
                     enabled: !root.busy
                     foreground: root.barForeground
-                    accent: Color.accent
+                    accent: Commons.Color.accent
                     background: root.cardBackground
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
@@ -2040,7 +2041,7 @@ Panel {
                       checked: root.limiter === "on"
                       busy: root.busy
                       foreground: root.barForeground
-                      accent: Color.accent
+                      accent: Commons.Color.accent
                       background: root.cardBackground
                       anchors.right: parent.right
                       anchors.verticalCenter: parent.verticalCenter
@@ -2079,7 +2080,7 @@ Panel {
                       checked: root.followDeviceVolume
                       busy: root.busy
                       foreground: root.barForeground
-                      accent: Color.accent
+                      accent: Commons.Color.accent
                       background: root.cardBackground
                       anchors.right: parent.right
                       anchors.verticalCenter: parent.verticalCenter
@@ -2130,7 +2131,7 @@ Panel {
                     ]
                     value: root.boost
                     foreground: root.barForeground
-                    accent: Color.accent
+                    accent: Commons.Color.accent
                     background: root.cardBackground
                     onChanged: function(v) { root.setBoost(v) }
                   }
@@ -2172,7 +2173,7 @@ Panel {
                       checked: root.leveler === "on"
                       busy: root.busy
                       foreground: root.barForeground
-                      accent: Color.accent
+                      accent: Commons.Color.accent
                       background: root.cardBackground
                       anchors.right: parent.right
                       anchors.verticalCenter: parent.verticalCenter
@@ -2216,7 +2217,7 @@ Panel {
                     ]
                     value: root.channels
                     foreground: root.barForeground
-                    accent: Color.accent
+                    accent: Commons.Color.accent
                     background: root.cardBackground
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
@@ -2250,7 +2251,7 @@ Panel {
                     anchors.rightMargin: Style.space(8)
                     anchors.verticalCenter: parent.verticalCenter
                     bar: root.bar
-                    accent: Color.accent
+                    accent: Commons.Color.accent
                     minimum: -1
                     maximum: 1
                     step: 0.05
@@ -2304,7 +2305,7 @@ Panel {
                     checked: root.deviceMemory
                     busy: root.busy
                     foreground: root.barForeground
-                    accent: Color.accent
+                    accent: Commons.Color.accent
                     background: root.cardBackground
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
@@ -2399,7 +2400,7 @@ Panel {
                       checked: !modelData.excluded
                       busy: root.busy
                       foreground: root.barForeground
-                      accent: Color.accent
+                      accent: Commons.Color.accent
                       background: root.cardBackground
                       anchors.right: parent.right
                       anchors.verticalCenter: parent.verticalCenter
@@ -2500,7 +2501,7 @@ Panel {
               id: statusTextItem
               textFormat: Text.PlainText
               text: root.statusText
-              color: root.error !== "" ? Color.urgent : root.dimText
+              color: root.error !== "" ? Commons.Color.urgent : root.dimText
               font.family: root.barFontFamily
               font.pixelSize: Style.font.caption
               width: parent.width
