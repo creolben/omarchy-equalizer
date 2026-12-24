@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Segmented control: a recessed track with one raised segment, for picking
 // between a small number of mutually exclusive views (the equalizer's 10-band
@@ -15,9 +16,9 @@ Item {
   // [{ value, label, icon? }] or plain strings, like the kit's ButtonGroup.
   property var options: []
   property string value: ""
-  property color foreground: Color.foreground
-  property color accent: Color.accent
-  property color background: Color.background
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color background: Commons.Color.background
   property bool focusable: true
   property int cursorIndex: -1
   // A caller that needs a specific cell width (the card-wide tab bar) can ask

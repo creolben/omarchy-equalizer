@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -22,9 +23,9 @@ Item {
   // Injected by the panel: moves the enclosing scroll area when the wheel is
   // declined. Without it a declined wheel still does nothing to the gain.
   property var scrollBy: null
-  property color foreground: bar ? bar.foreground : Color.foreground
-  property color accent: Color.accent
-  property color background: bar ? bar.background : Color.background
+  property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color background: bar ? bar.background : Commons.Color.background
   property int trackHeight: Math.max(6, Style.space(8))
   property int knobWidth: Math.max(8, Style.space(10))
   property int knobHeight: Math.max(12, Style.space(16))

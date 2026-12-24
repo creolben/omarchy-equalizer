@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // A panel section with a clickable header (title, dim meta summary, chevron)
@@ -19,9 +20,9 @@ Item {
   // visible while collapsed too: the folded section still says what it holds.
   property string meta: ""
   property color metaColor: Qt.darker(foreground, 1.4)
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
-  property color accent: Color.accent
+  property color accent: Commons.Color.accent
   property bool collapsed: false
   // Header-to-body distance (response hugs its header tighter than the rest)
   // and the body's own row spacing; both mirror the Columns this replaced.
