@@ -37,8 +37,8 @@ Panel {
   // it here (rather than taking whatever `omarchy-equalizer` PATH finds) is what
   // makes `omarchy plugin add <url>` a complete install -- no symlink step, and
   // the panel always drives the backend that belongs to the QML it is drawn by.
-  // install.sh still links the same file into ~/.local/bin for terminal use, but
-  // the panel does not depend on it.
+  // The panel never needs the file on PATH; a ~/.local/bin symlink only serves
+  // terminal use.
   readonly property string pluginDir: Quickshell.env("HOME") + "/.config/omarchy/plugins/" + moduleName
   readonly property string helper: pluginDir + "/bin/omarchy-equalizer"
 

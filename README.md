@@ -40,13 +40,20 @@ That is the whole install. The plugin carries its own backend
 so nothing has to be put on `PATH`. It appears in the bar as an equalizer icon;
 click it, or run `omarchy-shell shell summon io.github.creolben.equalizer`.
 
-To work on the plugin instead, clone it in place:
+To work on the plugin instead, edit the checkout that add leaves behind — the
+directory is a git clone of this repository, so editing in place takes effect
+on the next panel reload and `git pull` follows upstream:
 
 ```sh
-git clone https://github.com/creolben/omarchy-equalizer.git \
-  ~/.config/omarchy/plugins/io.github.creolben.equalizer
-omarchy plugin enable io.github.creolben.equalizer
-./install.sh    # optional: puts the `omarchy-equalizer` CLI on your PATH
+cd ~/.config/omarchy/plugins/io.github.creolben.equalizer
+```
+
+To get the `omarchy-equalizer` CLI in a shell as well — the panel never needs
+it — link it onto your `PATH`:
+
+```sh
+ln -sfn ~/.config/omarchy/plugins/io.github.creolben.equalizer/bin/omarchy-equalizer \
+  ~/.local/bin/omarchy-equalizer
 ```
 
 ### Requirements
@@ -99,7 +106,7 @@ omarchy plugin remove io.github.creolben.equalizer --yes
 Then delete what the plugin wrote outside its own directory:
 
 ```sh
-rm -f  ~/.local/bin/omarchy-equalizer                       # only if you ran install.sh
+rm -f  ~/.local/bin/omarchy-equalizer                       # only if you linked the CLI onto PATH
 rm -f  ~/.config/pipewire/omarchy-equalizer.conf
 rm -rf ~/.config/pipewire/omarchy-equalizer.conf.d          # the generated graph
 rm -f  ~/.config/systemd/user/omarchy-equalizer.service \
