@@ -233,8 +233,10 @@ Item {
       // The next gesture, with nothing queued, goes live.
       wait(80)
       panel.editGain(2, 4, true)
-      wait(40)
-      verify(ProcessLog.written(" live").indexOf("gain 2 4") >= 0, "the next gesture is live")
+      // The line goes out on the 16 ms live flush timer, which a busy offscreen
+      // event loop can fire 40+ ms late; wait for the write, not a fixed 40 ms.
+      tryVerify(function() { return ProcessLog.written(" live").indexOf("gain 2 4") >= 0 }, 1000,
+        "the next gesture is live")
     }
 
     function test_aCommitDecidedInTheCloseTurnIsSentBeforeTheEnd() {
